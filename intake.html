@@ -12,7 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body>
   <header class="site-header">
@@ -238,10 +238,11 @@
           </div>
         </div>
 
+        <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button type="submit" class="btn btn-solid">Submit Enrollment Form</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
         <p class="fine-print">
-          This opens your email app with your answers ready to send. If it
-          doesn't open, email Bethany directly at
+          Questions? Text (760) 212-7749 or email Bethany at
           <a href="mailto:mrsbethanyalcaraz@gmail.com">mrsbethanyalcaraz@gmail.com</a>.
         </p>
       </form>
@@ -256,7 +257,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
   <script>
     (function () {
       var form = document.getElementById("intake-form");
@@ -319,10 +320,7 @@
           "Date: " + v("date")
         ];
 
-        window.location.href =
-          "mailto:mrsbethanyalcaraz@gmail.com" +
-          "?subject=" + encodeURIComponent("New Student Enrollment — " + v("student")) +
-          "&body=" + encodeURIComponent(lines.join("\n"));
+        window.sendSiteForm(form, "New Student Enrollment — " + v("student"), lines, v("email"));
       });
     })();
   </script>

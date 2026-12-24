@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body id="top">
   <header class="site-header">
@@ -376,9 +376,10 @@
             <label for="ef-notes">Notes (optional)</label>
             <textarea id="ef-notes" name="notes" rows="3" placeholder="Preferred times, siblings, questions&hellip;"></textarea>
           </div>
+          <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn-solid">Send Request</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
           <p class="fine-print">
-            This opens your email app with your request ready to send.
             <strong>Or send me a text with this info</strong> at
             <a href="sms:+17602127749">(760) 212-7749</a>.
           </p>
@@ -395,6 +396,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=4"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

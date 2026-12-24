@@ -1,3 +1,60 @@
+/*
+  Form delivery. Paste the Web3Forms access key between the quotes to have
+  the lesson request and enrollment forms send straight from the website to
+  your email. Left empty, the forms open the visitor's email app instead.
+*/
+window.FORM_ACCESS_KEY = "";
+
+window.sendSiteForm = function (form, subject, lines, replyTo) {
+  var status = form.querySelector(".form-status");
+  var button = form.querySelector('button[type="submit"]');
+  var mailto =
+    "mailto:mrsbethanyalcaraz@gmail.com" +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(lines.join("\n"));
+
+  if (!window.FORM_ACCESS_KEY) {
+    window.location.href = mailto;
+    return;
+  }
+  if (form.botcheck && form.botcheck.checked) return;
+
+  var setStatus = function (text, kind) {
+    status.textContent = text;
+    status.className = "form-status" + (kind ? " is-" + kind : "");
+  };
+  button.disabled = true;
+  setStatus("Sending\u2026");
+
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({
+      access_key: window.FORM_ACCESS_KEY,
+      subject: subject,
+      from_name: "Miss Bethany's Piano Studio website",
+      replyto: replyTo,
+      message: lines.join("\n")
+    })
+  })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (!data.success) throw new Error("failed");
+      form.reset();
+      setStatus("Thank you! Your message was sent. I'll be in touch soon.", "ok");
+    })
+    .catch(function () {
+      status.innerHTML = "";
+      status.className = "form-status is-error";
+      status.append("Sorry, that didn't send. Please ");
+      var a = document.createElement("a");
+      a.href = mailto;
+      a.textContent = "email me";
+      status.append(a, " or text (760) 212-7749.");
+    })
+    .then(function () { button.disabled = false; });
+};
+
 (function () {
   // Mobile nav
   var toggle = document.getElementById("nav-toggle");
@@ -169,7 +226,7 @@
     });
   }
 
-  // Enrollment request -> mailto
+  // Lesson request form
   var form = document.getElementById("enroll-form");
   if (form) {
     // In-home lessons are Fridays only
@@ -196,10 +253,7 @@
         "Student age & experience: " + (form.age.value.trim() || "—"),
         "Notes: " + (form.notes.value.trim() || "—")
       ];
-      window.location.href =
-        "mailto:mrsbethanyalcaraz@gmail.com" +
-        "?subject=" + encodeURIComponent("Piano Lesson Request — " + name) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
+      window.sendSiteForm(form, "Piano Lesson Request — " + name, lines, form.email.value.trim());
     });
   }
 })();

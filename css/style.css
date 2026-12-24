@@ -887,6 +887,13 @@ fieldset.field {
   accent-color: var(--ink);
 }
 
+.botcheck { position: absolute; left: -9999px; opacity: 0; }
+
+.form-status { margin: 0; font-size: 15px; font-weight: 600; min-height: 1.5em; }
+.form-status:empty { display: none; }
+.form-status.is-ok { color: #2f6b3a; }
+.form-status.is-error { color: #9b2c2c; }
+
 /* Intake page */
 
 .page-hero { padding: 88px 0 56px; border-bottom: 1px solid var(--ink); }
