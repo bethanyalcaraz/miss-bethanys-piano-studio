@@ -3,7 +3,7 @@
   the lesson request and enrollment forms send straight from the website to
   your email. Left empty, the forms open the visitor's email app instead.
 */
-window.FORM_ACCESS_KEY = "";
+window.FORM_ACCESS_KEY = "6820715f-151b-4f3d-8678-6bffdc083f38";
 
 window.sendSiteForm = function (form, subject, lines, replyTo) {
   var status = form.querySelector(".form-status");
